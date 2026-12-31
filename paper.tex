@@ -1,0 +1,134 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Concave portfolio drift]{Concave portfolio drift and covariation on deterministic grids}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{Portfolio generation, local time, covariation, continuous martingale, deterministic partitions}
+\begin{document}
+\begin{abstract}
+The sign of a bounded continuous martingale can have covariation with that martingale equal to three halves of its local time on one sequence of deterministic uniform grids and four thirds on another. Both sequences refine and both limits hold uniformly on compacts in probability. Thus existence of the covariations and a martingale deflator do not suffice to recover the drift of a concave portfolio generator. The construction puts asymmetric Brownian crossings into a single continuous clock.
+\end{abstract}
+\maketitle
+\section{The portfolio identity}
+For continuous market weights $\mu$ and a measurable supergradient $\vartheta=DG(\mu)$ of a concave function, set
+\[
+ \Gamma^G_T=G(\mu_0)-G(\mu_T)+\int_0^T\vartheta_t\cdot\dd\mu_t .
+\]
+Motivated by Remark 7.2 of \cite{KR}, we test the diagonal contraction
+\begin{equation}\label{target}
+ \Gamma^G_T=-\tfrac12\sum_i[\vartheta_i,\mu_i]_T
+\end{equation}
+in \cite{MF}. This is the contraction given by It\^o's formula for smooth generators. Summing also over the second index would annihilate the expression since the weights sum to one. Here brackets mean limits in probability of sums of products of increments over grid cells whose left endpoint is less than $T$.
+
+\begin{theorem}\label{clock}
+Let $h=\operatorname{sgn}$, $h(0)=0$. There exist a continuous martingale $M$ with $M_0=0$, $|M|\le1/4$, and two refining sequences of deterministic uniform grids with mesh tending to zero, such that
+\[
+ [h(M),M]^{(1)}=\tfrac32 L,\qquad [h(M),M]^{(2)}=\tfrac43 L,
+\]
+where $L=L^0(M)$ has the normalization of Tanaka's formula for $|M|$ and $\E L_1>0$. Both convergences are uniform on compact time intervals in probability.
+\end{theorem}
+
+\begin{corollary}
+Even with deflator one, strictly interior weights and all pairwise covariations in existence along the chosen sequence, \eqref{target} can fail.
+\end{corollary}
+\begin{proof}
+Set $\mu=(1/2+M,1/2-M)$ and $G(x)=1-|x_1-1/2|$ on the entire affine hyperplane. Then $\vartheta=(-h(M),0)$ is a bounded predictable supergradient. Tanaka's formula gives $\Gamma^G=L$, whereas the right side of \eqref{target} is $3L/4$ or $2L/3$. The off-diagonal entries are the negatives of the corresponding diagonal entries in each row.
+\end{proof}
+
+\section{Two directions of a crossing}
+Set $A(x,y)=|y|-|x|-h(x)(y-x)$ and $C(x,y)=A(y,x)$. Both belong to $[0,2|y-x|]$, and
+\begin{equation}\label{split}
+ (h(y)-h(x))(y-x)=A(x,y)+C(x,y).
+\end{equation}
+For nonzero opposite signs the two terms are $2|y|$ and $2|x|$. A forward stochastic integral will identify the sum of $A$. We control the sum of $C$ through the endpoints of the crossings.
+
+Let $B$ be standard Brownian motion with its usual filtration on $[0,1]$. Use only operational times up to $\zeta=1\wedge\inf\{s:|B_s|=1/4\}$ in constructing the clock. Fix $r=2$ or $3$ and $\eps>0$. Use the spatial set
+\[
+ \{\pm\eps\}\cup\{\pm(r+j)\eps:j=0,1,\ldots\}.
+\]
+From $\pm\eps$ stop on first exit from $(-r\eps,r\eps)$. From any other grid point stop on hitting either neighbor on its side, counting $\pm\eps$ as the inner neighbor of $\pm r\eps$. Every complete step has displacement at least $\eps$, stays within $4\eps$ of its starting point, and satisfies
+\begin{equation}\label{ratio}
+ C(x,y)=A(x,y)/r.
+\end{equation}
+Indeed, the only sign-changing steps run from $\pm\eps$ to $\mp r\eps$. Within a given interval of stopping times, start off the grid by first hitting either bracketing point if needed and truncate all steps at the right endpoint. Only the initial adjustment and the last truncation can violate \eqref{ratio}. Each is still confined within $4\eps$ of its start.
+
+\section{One clock for all levels}
+\begin{proof}[Proof of Theorem \ref{clock}]
+Begin with $m_0=1$ and the endpoints $s_{0,0}=0$, $s_{0,1}=\zeta$. Given level $n-1$, put
+\[
+ \eps_n=2^{-n-10}/m_{n-1},\qquad
+ J_n=2+\lceil 2^{n+2}/\eps_n^2\rceil,\qquad m_n=J_nm_{n-1}.
+\]
+Use $r_n=2$ at odd levels and $3$ at even levels. Divide every parent interval $[s_{n-1,k},s_{n-1,k+1}]$ using the rule above for $J_n-1$ steps, repeating the endpoint when reached. Set the last endpoint unconditionally equal to the parent endpoint. All resulting $s_{n,j}$ are stopping times since each new hit is capped by a stopping time, and $s_{n,kJ_n}=s_{n-1,k}$.
+
+Let $E_n$ be the event that some parent still needs a nontrivial last step. Then there have been at least $J_n-2$ full spatial steps. Optional sampling of $B$ and $B^2-s$ shows that the expected sum of all squared displacements of this level, including forced last steps, is $\E\zeta\le1$. Thus $\Pp(E_n)\le ((J_n-2)\eps_n^2)^{-1}\le 2^{-n-2}$. Almost surely, eventually every cell has oscillation at most $8\eps_n$. Brownian motion is almost surely constant on no interval. For each $\delta>0$ compactness then gives a strictly positive minimum oscillation over subintervals of $[0,1]$ of length at least $\delta$ (when they exist). Hence the maximum operational time increment tends to zero almost surely.
+
+Set $a(j/m_n)=s_{n,j}$ on the union of the deterministic grids in $[0,1]$. These assignments are consistent and nondecreasing. The vanishing maximum increment forces the left and right limits to agree at every point, giving a continuous extension. For each fixed $t$, approximation from below shows that $a(t)$ is a stopping time. On the exceptional null set take the zero clock, using completeness, and keep the clock constant past 1. Optional sampling makes $M_t=B_{a(t)}$ a bounded continuous martingale in the time-changed filtration. Extend every grid by the same spacing to $[0,\infty)$.
+
+For operational time $s\in(s_{n,j},s_{n,j+1}]$ set $H_n(s)=h(B_{s_{n,j}})$. This is predictable and, off $E_n$, disagreement with $h(B_s)$ requires $|B_s|\le4\eps_n$. Thus
+\[
+ \E\int_0^\zeta |H_n(s)-h(B_s)|^2\dd s
+ \le4\Pp(E_n)+4\int_0^1\Pp(|B_s|\le4\eps_n)\dd s\longrightarrow0.
+\]
+It\^o isometry and Doob's inequality give uniform $L^2$ convergence of the stopped integrals. The last operational endpoint included at time $T$ is $a(\lceil m_nT\rceil/m_n)$, converging uniformly to $a(T)$. Telescoping, continuity and Tanaka's formula therefore give, uniformly on compacts in probability,
+\[
+ \sum_{j/m_n<T} A(M_{j/m_n},M_{(j+1)/m_n})
+ \longrightarrow |B_{a(T)}|-\int_0^{a(T)} h(B_s)\dd B_s=L_T^0(M).
+\]
+The last equality also follows by uniqueness of the martingale and finite variation decomposition after time change. Moreover $\E L_1=\E|B_\zeta|>0$ since $\E B_\zeta^2=\E\zeta>0$.
+
+Off $E_n$, each parent has at most two exceptions. Thus every prefix satisfies $|\sum C-r_n^{-1}\sum A|\le24m_{n-1}\eps_n\to0$, including repetitions. Equation \eqref{split} now gives the two asserted limits along the odd and even subsequences. Both use the same martingale, and each refines because every $m_n$ divides $m_{n+1}$.
+\end{proof}
+\begin{remark}
+For any two fixed ratios $r>1$ one can use the same construction. Replace the minimum displacement by $\min(1,r-1)\eps$ and the maximum deviation by $(r+1)\eps$, enlarging $J_n$ accordingly. The resulting coefficients are $1+1/r$.
+\end{remark}
+\begin{thebibliography}{9}
+\bibitem{KR} I.~Karatzas and J.~Ruf, \emph{Trading strategies generated by Lyapunov functions}, Finance Stoch. \textbf{21} (2017), 753--787, \href{https://doi.org/10.1007/s00780-017-0332-8}{Remark 7.2}.
+\bibitem{MF} MathFinLib, \href{https://github.com/formal-applied-math/mathfinlib/issues/1390}{MF-OP-047}, diagonal covariation question.
+\end{thebibliography}
+\end{document}
